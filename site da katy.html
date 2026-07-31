@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O look da "Katy Fashion K" — Moda Feminina</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #000000;
+            --secondary-color: #1a1a1a;
+            --accent-color: #d4af37; /* Dourado */
+            --accent-hover: #c59b27;
+            --bg-color: #0f0f0f;
+            --text-color: #f5f5f5;
+            --card-bg: #181818;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 15px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, #111111, #222222);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            position: relative;
+        }
+
+        /* Círculo do Logótipo Infinito (Salvo automaticamente) */
+        .logo-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 15px auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--accent-color);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            background: #111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .admin-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .admin-trigger {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--accent-color);
+            padding: 6px 14px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .admin-trigger:hover {
+            background: rgba(212, 175, 55, 0.3);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.15rem;
+            font-weight: 300;
+            color: #cccccc;
+        }
+
+        .location-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 12px;
+            font-weight: 500;
+        }
+
+        section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border: 1px solid #333333;
+        }
+
+        h2 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-size: 1.7rem;
+            border-bottom: 3px solid var(--accent-color);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .info-card {
+            background: #222222;
+            border-left: 5px solid var(--accent-color);
+            padding: 20px;
+            border-radius: 10px;
+            border-top: 1px solid #333;
+            border-right: 1px solid #333;
+            border-bottom: 1px solid #333;
+        }
+
+        .info-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        .info-card p {
+            color: #dddddd;
+            font-size: 0.95rem;
+        }
+
+        .promo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .promo-item {
+            background: #222222;
+            border: 2px dashed var(--accent-color);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .promo-item img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            background: #111;
+        }
+
+        .promo-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        .promo-inputs input {
+            padding: 8px 10px;
+            background: #111;
+            border: 1px solid #444;
+            color: #fff;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .promo-inputs input:focus {
+            border-color: var(--accent-color);
+            outline: none;
+        }
+
+        .promo-inputs label {
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .painel-edicao {
+            display: none; /* Oculto por defeito */
+            margin-top: 10px;
+        }
+
+        .upload-label {
+            display: block;
+            background: var(--accent-color);
+            color: #000;
+            padding: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-align: center;
+            transition: background 0.3s;
+        }
+
+        .upload-label:hover {
+            background: var(--accent-hover);
+        }
+
+        .story-text {
+            font-size: 1.05rem;
+            color: #dddddd;
+            line-height: 1.8;
+            background: #222222;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid var(--accent-color);
+        }
+
+        .story-text p {
+            margin-bottom: 15px;
+        }
+
+        .feedback-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .feedback-card {
+            background: #222222;
+            border: 1px solid #333333;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .feedback-card .author {
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .feedback-card p {
+            font-size: 0.95rem;
+            color: #cccccc;
+            font-style: italic;
+        }
+
+        .next-card {
+            text-align: center;
+            background: linear-gradient(135deg, #222222, #1a1a1a);
+            border: 2px dashed var(--accent-color);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        .next-card h3 {
+            color: var(--accent-color);
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+
+        .voucher-box {
+            background: linear-gradient(135deg, #111111, #222222);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.2);
+            border: 2px solid var(--accent-color);
+        }
+
+        .voucher-box h3 {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        .voucher-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--accent-color);
+        }
+
+        .form-group input, .form-group select {
+            padding: 10px;
+            background: #111;
+            border: 1px solid #444;
+            color: #fff;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus {
+            border-color: var(--accent-color);
+            outline: none;
+        }
+
+        .btn-voucher {
+            grid-column: 1 / -1;
+            background-color: var(--accent-color);
+            color: #000;
+            border: none;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-voucher:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .thank-you-box {
+            background: #222222;
+            border: 2px solid var(--accent-color);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .thank-you-box h3 {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+
+        .thank-you-box p {
+            color: #cccccc;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="logo-container" id="logoBox">
+                <img id="logoPreview" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400" alt="Katy Fashion K Logótipo">
+            </div>
+
+            <div class="admin-controls">
+                <div class="admin-trigger" onclick="desbloquearEdicao()">🔓 Desbloquear Edição</div>
+                <div class="admin-trigger" onclick="bloquearEdicao()" style="background: rgba(255, 0, 0, 0.1); border-color: #ff4444; color: #ff4444;">🔒 Bloquear Tudo</div>
+            </div>
+
+            <h1>O look da "Katy Fashion K"</h1>
+            <p>Moda Feminina, Tendências e Muito Estilo para Ti!</p>
+            <div class="location-badge">📍 Com muito amor a partir de Leiria para todas as meninas!</div>
+
+            <div id="logoUploadBox" style="display:none; margin-top: 15px;">
+                <label class="upload-label" for="fileLogo">Alterar Logótipo no Círculo</label>
+                <input type="file" id="fileLogo" accept="image/*" onchange="carregarLogotipo(event)" style="display:none;">
+            </div>
+        </header>
+
+        <section>
+            <h2>Agenda de Diretos & Vantagens</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>🎥 Diretos de Moda Feminina</h3>
+                    <p>Junta-te a nós todas as <strong>terças, quintas e domingos às 19h30</strong>. Apresentações ao vivo cheias de novidades, gargalhadas e looks incríveis à tua espera!</p>
+                </div>
+                <div class="info-card">
+                    <h3>⚡ Compras & Envios</h3>
+                    <p>Processo de compra super simples, direto e descomplicado. Garantimos <strong>envios rápidos e seguros</strong> para que recebes o teu look favorito num instante!</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>📸 Galeria de Promoções e Novidades</h2>
+            <p style="font-size: 0.9rem; color: #888; margin-bottom: 20px;">Artigos exclusivos apresentados nos nossos diretos.</p>
+            
+            <div class="promo-grid">
+                <div class="promo-item">
+                    <img id="imgPreview1" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=400" alt="Peça Katy Fashion K">
+                    <div class="painel-edicao" id="painel1">
+                        <label class="upload-label" for="fileInput1" style="margin-bottom: 8px;">Carregar Foto</label>
+                        <input type="file" id="fileInput1" accept="image/*" onchange="carregarImagem(event, 'imgPreview1')" style="display:none;">
+                    </div>
+                    
+                    <div class="promo-inputs">
+                        <label>Descrição da Peça:</label>
+                        <input type="text" id="desc1" placeholder="Indisponível" readonly value="Vestido Exclusivo Live">
+                        <label>Preço:</label>
+                        <input type="text" id="preco1" placeholder="Indisponível" readonly value="29.99€">
+                    </div>
+                </div>
+
+                <div class="promo-item">
+                    <img id="imgPreview2" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400" alt="Peça Katy Fashion K">
+                    <div class="painel-edicao" id="painel2">
+                        <label class="upload-label" for="fileInput2" style="margin-bottom: 8px;">Carregar Foto</label>
+                        <input type="file" id="fileInput2" accept="image/*" onchange="carregarImagem(event, 'imgPreview2')" style="display:none;">
+                    </div>
+                    
+                    <div class="promo-inputs">
+                        <label>Descrição da Peça:</label>
+                        <input type="text" id="desc2" placeholder="Indisponível" readonly value="Conjunto Malha Chic">
+                        <label>Preço:</label>
+                        <input type="text" id="preco2" placeholder="Indisponível" readonly value="35.00€">
+                    </div>
+                </div>
+
+                <div class="promo-item">
+                    <img id="imgPreview3" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=400" alt="Peça Katy Fashion K">
+                    <div class="painel-edicao" id="painel3">
+                        <label class="upload-label" for="fileInput3" style="margin-bottom: 8px;">Carregar Foto</label>
+                        <input type="file" id="fileInput3" accept="image/*" onchange="carregarImagem(event, 'imgPreview3')" style="display:none;">
+                    </div>
+                    
+                    <div class="promo-inputs">
+                        <label>Descrição da Peça:</label>
+                        <input type="text" id="desc3" placeholder="Indisponível" readonly value="Mala Tendência 2026">
+                        <label>Preço:</label>
+                        <input type="text" id="preco3" placeholder="Indisponível" readonly value="19.99€">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>O Nosso Compromisso com o Carinho e Profissionalismo</h2>
+            <div class="story-text">
+                <p>Aqui na Katy Fashion K, cada encomenda que preparamos e enviamos não é apenas um pacote — vai recheada de carinho, dedicação e muita simpatia. Cuidamos de cada detalhe com o mesmo entusiasmo com que escolhemos cada peça de roupa para vos apresentar.</p>
+                <p>Acreditamos num atendimento genuíno e totalmente natural, sem filtros robóticos ou distantes. Queremos que sintam que estão a falar com amigas que compreendem perfeitamente o vosso estilo, as vossas dúvidas e o vosso desejo de vestir bem e com confiança.</p>
+                <p>O nosso profissionalismo anda sempre de mãos dadas com a boa disposição e a proximidade que tanto valorizam. É por isso que continuaremos de braços abertos em Leiria, ansiosas por receber e encantar novas meninas que se juntam a esta nossa grande família de moda!</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>💬 O Que Dizem as Nossas Clientes</h2>
+            <div class="feedback-grid">
+                <div class="feedback-card">
+                    <div class="author">Carla Villas-Boas</div>
+                    <p>"Para além dos artigos de boa qualidade a bom preço, recomendo a página pelas pessoas. Pessoas honestas, acolhedoras, profissionais. Esta família merece o melhor. E a Carol.... Já não existem pessoas assim."</p>
+                </div>
+                <div class="feedback-card">
+                    <div class="author">Ivone Caseiro</div>
+                    <p>"Equipa e artigo maravilhoso a baixo preço. Podem comprar são de confiança. As pessoas que têm que receber as suas encomendas por transportadora, façam-o, sem problema. São de confiança 5 ⭐"</p>
+                </div>
+                <div class="feedback-card">
+                    <div class="author">Miguel Macedo</div>
+                    <p>"Roupa maravilhosa de alta qualidade e muito bom preço, a Arminda e o Manuel são super educados e muito atenciosos com todas as clientes, aconselho vivamente."</p>
+                </div>
+                <div class="feedback-card">
+                    <div class="author">Hortense Brito</div>
+                    <p>"Meninas, sejam bem-vindas à Katy Fashion! A D. Arminda, o Sr. Manuel, a Carol, a Adriana e todo o staff são uma equipa maravilhosa, não se vão arrepender de assistir aos diretos maravilhosos!"</p>
+                </div>
+            </div>
+
+            <div class="next-card">
+                <h3>✨ O próximo comentário pode ser o teu! ✨</h3>
+                <p style="color: #bbb; font-size: 0.95rem; margin-top: 5px;">Experimenta os nossos looks e partilha a tua experiência connosco nos próximos diretos.</p>
+            </div>
+        </section>
+
+        <section>
+            <div class="voucher-box">
+                <h3>🎟️ Vale de Desconto Exclusivo (Disponível a partir de 20 de Agosto)</h3>
+                <p style="font-size: 1.05rem; margin-bottom: 15px;">Atenção meninas! Para todas as compras que cheguem aos <strong>230€</strong>, temos um vale de desconto especial à vossa espera!</p>
+                <p style="font-size: 0.9rem; color: #ddd;">Preencha os seus dados abaixo, clique no botão e submeta o seu vale Katy instantaneamente:</p>
+
+                <form class="voucher-form" onsubmit="submeterVale(event)">
+                    <div class="form-group">
+                        <label for="nomeCliente">O teu Nome:</label>
+                        <input type="text" id="nomeCliente" required placeholder="Ex: Ana Rita">
+                    </div>
+                    <div class="form-group">
+                        <label for="telemovelCliente">O teu Número de Telemóvel:</label>
+                        <input type="text" id="telemovelCliente" required placeholder="Ex: 912345678">
+                    </div>
+                    <div class="form-group">
+                        <label for="cidadeCliente">De onde és (Cidade):</label>
+                        <input type="text" id="cidadeCliente" required placeholder="Ex: Leiria">
+                    </div>
+                    <div class="form-group">
+                        <label for="pecaRoupa">Qual a Peça de Roupa / Categoria:</label>
+                        <input type="text" id="pecaRoupa" required placeholder="Ex: Vestido de Festa / Malas">
+                    </div>
+                    <button type="submit" class="btn-voucher">✨ Submeter Vale Katy ✨</button>
+                </form>
+            </div>
+        </section>
+
+        <section>
+            <div class="thank-you-box">
+                <h3>💖 Um Agradecimento do Fundo do Coração 💖</h3>
+                <p>Meninas, queremos agradecer imenso por todo o carinho, confiança e apoio incondicional que nos dão dia após dia. Vocês fazem da Katy Fashion K muito mais do que uma página de moda — tornaram-na numa verdadeira família de corações unidos pelo bom gosto e pela amizade.</p>
+                <p style="margin-top: 15px;">Fiquem bem atentas, porque a <strong>nova coleção</strong> está a chegar com peças absolutamente deslumbrantes feitas a pensar em cada uma de vós. Esperamos continuar a receber muitas novas meninas na nossa grande família de Leiria. Venham daí as novidades!</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 O look da "Katy Fashion K" — Todos os direitos reservados.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // PALAVRAS-PASSE CONFIGURADAS:
+        const PASSE_DESBLOQUEAR = "katy2026"; 
+        const PASSE_BLOQUEAR = "fechar99";       
+
+        // Guardar o logótipo e dados automaticamente no computador para nunca desaparecerem
+        window.addEventListener('DOMContentLoaded', () => {
+            const logoSalvo = localStorage.getItem('katy_logo');
+            if (logoSalvo) {
+                document.getElementById('logoPreview').src = logoSalvo;
+            }
+
+            for (let i = 1; i <= 3; i++) {
+                const imgSalva = localStorage.getItem('katy_img_' + i);
+                if (imgSalva) document.getElementById('imgPreview' + i).src = imgSalva;
+
+                const descSalva = localStorage.getItem('katy_desc_' + i);
+                if (descSalva) document.getElementById('desc' + i).value = descSalva;
+
+                const precoSalvo = localStorage.getItem('katy_preco_' + i);
+                if (precoSalvo) document.getElementById('preco' + i).value = precoSalvo;
+            }
+        });
+
+        function desbloquearEdicao() {
+            const senha = prompt("Insere a palavra-passe para DESBLOQUEAR:");
+            if (senha === PASSE_DESBLOQUEAR) {
+                alert("Modo de edição DESBLOQUEADO com sucesso!");
+                
+                document.getElementById('logoUploadBox').style.display = 'block';
+                document.getElementById('painel1').style.display = 'block';
+                document.getElementById('painel2').style.display = 'block';
+                document.getElementById('painel3').style.display = 'block';
+
+                document.getElementById('desc1').removeAttribute('readonly');
+                document.getElementById('preco1').removeAttribute('readonly');
+                document.getElementById('desc2').removeAttribute('readonly');
+                document.getElementById('preco2').removeAttribute('readonly');
+                document.getElementById('desc3').removeAttribute('readonly');
+                document.getElementById('preco3').removeAttribute('readonly');
+            } else if (senha !== null) {
+                alert("Palavra-passe errada!");
+            }
+        }
+
+        function bloquearEdicao() {
+            const senha = prompt("Insere a palavra-passe para BLOQUEAR TUDO:");
+            if (senha === PASSE_BLOQUEAR) {
+                alert("Site BLOQUEADO com sucesso! As alterações ficaram guardadas para sempre neste computador.");
+                
+                document.getElementById('logoUploadBox').style.display = 'none';
+                document.getElementById('painel1').style.display = 'none';
+                document.getElementById('painel2').style.display = 'none';
+                document.getElementById('painel3').style.display = 'none';
+
+                document.getElementById('desc1').setAttribute('readonly', true);
+                document.getElementById('preco1').setAttribute('readonly', true);
+                document.getElementById('desc2').setAttribute('readonly', true);
+                document.getElementById('preco2').setAttribute('readonly', true);
+                document.getElementById('desc3').setAttribute('readonly', true);
+                document.getElementById('preco3').setAttribute('readonly', true);
+
+                // Guardar descrições e preços permanentemente
+                for (let i = 1; i <= 3; i++) {
+                    localStorage.setItem('katy_desc_' + i, document.getElementById('desc' + i).value);
+                    localStorage.setItem('katy_preco_' + i, document.getElementById('preco' + i).value);
+                }
+            } else if (senha !== null) {
+                alert("Palavra-passe de bloqueio errada!");
+            }
+        }
+
+        function carregarLogotipo(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const base64Img = e.target.result;
+                    document.getElementById('logoPreview').src = base64Img;
+                    localStorage.setItem('katy_logo', base64Img); // Guarda para sempre
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function carregarImagem(event, imgId) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const base64Img = e.target.result;
+                    document.getElementById(imgId).src = base64Img;
+                    const index = imgId.replace('imgPreview', '');
+                    localStorage.setItem('katy_img_' + index, base64Img); // Guarda para sempre
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function submeterVale(event) {
+            event.preventDefault();
+            const nome = document.getElementById('nomeCliente').value;
+            const telemovel = document.getElementById('telemovelCliente').value;
+            const cidade = document.getElementById('cidadeCliente').value;
+            const peca = document.getElementById('pecaRoupa').value;
+
+            alert(`🎉 Parabéns, ${nome}! O teu pedido de vale de desconto de 230€ para a peça "${peca}" (${cidade}) foi submetido com sucesso. Entraremos em contacto brevemente através do número ${telemovel}. Muito obrigado por fazeres parte da família Katy Fashion K!`);
+            
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
